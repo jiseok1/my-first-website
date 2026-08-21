@@ -24,12 +24,12 @@ public class HD_STRU_Handrail
 
 
     // ===== Rail 단면 사양 =====
-    private const double RAIL_START_PROTRUDE = 35;   // 시작단 돌출량
+    private const double RAIL_START_PROTRUDE = 51;   // 시작단 돌출량
     private const int SECTION_ORIGIN = 4;      // AlternateOrigin (저널 기준)
 
     private const double STANCHION_THICKNESS = 16.0;                              // 스탠션 두께
-    private const double RAIL_END_PROTRUDE = STANCHION_THICKNESS + RAIL_START_PROTRUDE;  // 51.0
-    private const double RAIL_JOINT_GAP = -16.0;   // 이웃 bay rail과 붙지 않도록 뒤로 물리는 양
+    private const double RAIL_END_PROTRUDE = STANCHION_THICKNESS + RAIL_START_PROTRUDE;  // 67.0
+    private const double RAIL_JOINT_GAP = 0.0;   // 이웃 bay rail과 붙지 않도록 뒤로 물리는 양
 
     public static void Main(string[] args)
     {

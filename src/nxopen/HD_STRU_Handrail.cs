@@ -17,7 +17,6 @@ public class HD_STRU_Handrail
     // ===== Rail =====
     private static readonly double[] RAIL_HEIGHTS = { 1000.0, 615.0, 230.0 };
     private static readonly string[] RAIL_NAMES = { "TopRail", "MidRail1", "MidRail2" };
-    private const double RAIL_PLANE_OFFSET = -STANCHION_THICKNESS / 2.0;   // -8.0
 
     // ===== 경로 =====
     private const double LINE_LENGTH = 5510.0;
@@ -205,8 +204,10 @@ public class HD_STRU_Handrail
         theSession.ListingWindow.WriteLine("");
         theSession.ListingWindow.WriteLine("[Rail " + bay.ToString("00") + "] " + bayPart.Name);
 
-        double d1 = distances[bay] + RAIL_PLANE_OFFSET;
-        double d2 = distances[bay + 1] + RAIL_PLANE_OFFSET;
+        // 각 bay의 Rail은 양쪽 Stanchion의 마주보는(안쪽) face에서 끊어지도록,
+        // Stanchion 중심에서 두께 절반(STANCHION_THICKNESS / 2)만큼 안쪽으로 물려서 그린다.
+        double d1 = distances[bay] + STANCHION_THICKNESS / 2.0;
+        double d2 = distances[bay + 1] - STANCHION_THICKNESS / 2.0;
 
         Line[] railLines = new Line[RAIL_HEIGHTS.Length];
 
